@@ -72,16 +72,14 @@ font-manager
 ### Others
 gnome-backgrounds
 gnome-user-docs
-gnome-keyring # For authenticator
+gnome-keyring # Provides org.freedesktop.secrets (for many packages, optional deps)
 evolution-data-server # For Contacts & Calendar
-gvfs-onedrive
 adw-gtk-theme # Make gtk3 apps like adwaita&gtk4 apps
 
 
 ## My Packages
 ### Utils 1 - More important
 base-devel # For AUR
-#ibus # Be depended by gnome-shell
 ibus-libpinyin
 exfatprogs # For format U-disks.
 pacman-contrib # Utils like pactree, paccache
@@ -92,8 +90,7 @@ vim
 lynx
 git
 flatpak
-### VM Related
-linux-headers
+linux-headers # For VMware
 ### Programming
 gcc
 gdb
