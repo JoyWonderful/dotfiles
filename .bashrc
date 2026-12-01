@@ -153,5 +153,11 @@ if [ -f $BLESH_SRC ]; then
     source $BLESH_SRC
 fi
 
+# 让终端感知当前目录及命令是否执行完成等。
+# e.g. 在命令执行完之后，终端检测到自己未在前台，就会弹出消息。
+if [ -f /etc/profile.d/vte.sh ]; then
+    . /etc/profile.d/vte.sh
+fi
+
 # 退出后（哪怕是非登录 shell）执行
 trap '. "$HOME/.bash_non-login_logout"' EXIT
