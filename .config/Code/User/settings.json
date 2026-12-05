@@ -22,8 +22,10 @@
     "editor.stickyScroll.enabled": false,
     "editor.renderWhitespace": "all",
     "editor.unicodeHighlight.invisibleCharacters": false,
+    "editor.textMateWebAssembly": true,
     
     "window.commandCenter": false,
+    "window.density.layout": "compact",
     
     "terminal.integrated.fontFamily": "'Maple Mono NF CN', Consolas, 'Courier New', 'Adwaita Mono', 'Ubuntu Mono', monospace",
     "terminal.integrated.fontSize": 14,
@@ -68,7 +70,6 @@
     "chat.agent.enabled": false,
     "accessibility.verbosity.inlineChat": false,
     "terminal.integrated.initialHint": false,
-    "window.density.layout": "compact",
     // share
     //"liveshare.guestApprovalRequired": true,
     //"liveshare.showInStatusBar": "whileCollaborating",
