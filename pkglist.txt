@@ -68,7 +68,6 @@ yelp
 ptyxis
 font-manager
 
-
 ### Others
 gnome-backgrounds
 gnome-user-docs
@@ -99,5 +98,15 @@ nodejs
 npm
 
 
+## From User Repository
+### archlinuxcn
+archlinuxcn-keyring
+nautilus-open-any-terminal
+onedrive-abraunegg
+### andontie-aur
+visual-studio-code-bin
+vmware-workstation
+
+
 # sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^[[:space:]]*$/d' pkglist.txt | sort > pkg-manual.txt
-# pacman -Qqen > pkg-pacman-manual.txt # q quiet; e selected for install; n native db (Not AUR)
+# pacman -Qqen > pkg-pacman-manual.txt # q quiet; e selected for install; n native db (Not in official AUR)
