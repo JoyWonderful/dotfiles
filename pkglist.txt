@@ -55,6 +55,7 @@ xdg-user-dirs-gtk
 
 ### Application - GNOME/GTK 应用
 baobab
+evolution
 gnome-control-center # Settings
 gnome-disk-utility
 gnome-logs
@@ -72,7 +73,9 @@ font-manager
 gnome-backgrounds
 gnome-user-docs
 gnome-keyring # Provides org.freedesktop.secrets (for many packages, optional deps)
+gvfs-goa # For evolution to use gnome-online-accounts
 evolution-data-server # For Contacts & Calendar
+evolution-ews # For microsoft account
 adw-gtk-theme # Make gtk3 apps like adwaita&gtk4 apps
 
 
