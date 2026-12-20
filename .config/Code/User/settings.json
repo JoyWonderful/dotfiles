@@ -12,8 +12,7 @@
     "workbench.browser.dataStorage": "ephemeral",
     "workbench.localHistory.enabled": false,
     "workbench.commandPalette.history": 5,
-
-    "editor.fontSize": 15,
+    "editor.fontSize": 16,
     "editor.fontFamily": "'Maple Mono NF CN', Consolas, 'Courier New', 'Adwaita Mono', 'Ubuntu Mono', monospace",
     "[markdown]": {
         "editor.fontFamily": "Consolas, 'Source Han Sans CN', 'Adwaita Mono', monospace"
