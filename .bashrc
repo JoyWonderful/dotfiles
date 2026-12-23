@@ -136,5 +136,3 @@ if [ -f /etc/profile.d/vte.sh ]; then
     . /etc/profile.d/vte.sh
 fi
 
-# 退出后（哪怕是非登录 shell）执行
-trap '. "$HOME/.bash_non-login_logout"' EXIT
