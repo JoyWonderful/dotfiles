@@ -130,7 +130,8 @@ if [ -f $BLESH_SRC ]; then
 fi
 unset $BLESH_SRC
 
-# 让终端感知当前目录及命令是否执行完成等。
+# 基于 VTE 的终端集成
+# 作用之一：让终端感知当前目录及命令是否执行完成等。
 # e.g. 在命令执行完之后，终端检测到自己未在前台，就会弹出消息。
 if [ -f /etc/profile.d/vte.sh ]; then
     . /etc/profile.d/vte.sh
