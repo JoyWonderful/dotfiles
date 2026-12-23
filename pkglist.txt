@@ -45,11 +45,9 @@ gnome-menus
 gnome-session
 gnome-settings-daemon
 gnome-shell
-gnome-user-share
 gst-plugin-pipewire # For screen recording. Be optionally depended by gnome-shell
 gst-thumbnailers
 power-profiles-daemon # 设置电源模式
-rygel
 xdg-desktop-portal-gnome
 xdg-user-dirs-gtk
 
