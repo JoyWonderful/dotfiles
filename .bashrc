@@ -122,13 +122,14 @@ fi
 ###################
 #可参考 https://wangdoc.com/bash/
 
-# blesh    下载最新：
-# https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz
-BLESH_SRC='/usr/local/share/blesh/ble.sh'
-if [ -f $BLESH_SRC ]; then
-    source $BLESH_SRC
+# Flyline
+FLYLINE_SRC='/usr/local/lib/libflyline.so'
+if [ -f $FLYLINE_SRC ]; then
+    # 如果 flyline 的库不在 /usr/lib/bash，那么就会从 $FLYLINE_SRC 加载
+    enable flyline 2>/dev/null || enable -f $FLYLINE_SRC flyline
+    [ -f ~/.bash_flylinerc ] && source ~/.bash_flylinerc
 fi
-unset $BLESH_SRC
+unset FLYLINE_SRC
 
 # 基于 VTE 的终端集成
 # 作用之一：让终端感知当前目录及命令是否执行完成等。
