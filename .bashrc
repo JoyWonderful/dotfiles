@@ -25,76 +25,49 @@ shopt -s checkwinsize
 # match all files and zero or more directories and subdirectories.
 #shopt -s globstar
 
-# make less more friendly for non-text input files, see lesspipe(1)
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
-
-# set a fancy prompt (non-color, unless we know we "want" color)
-case "$TERM" in
-    xterm-color|*-256color) color_prompt=yes;;
-esac
-
-# uncomment for a colored prompt, if the terminal has the capability; turned
-# off by default to not distract the user: the focus in a terminal window
-# should be on the output of commands, not on the prompt
-force_color_prompt=yes
-
-if [ -n "$force_color_prompt" ]; then
-    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-    # We have color support; assume it's compliant with Ecma-48
-    # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-    # a case would tend to support setf rather than setaf.)
-    color_prompt=yes
-    else
-    color_prompt=
-    fi
-fi
-
 # https://wiki.archlinux.org/title/Bash/Prompt_customization
-if [ "$color_prompt" = yes ]; then
-    # PS1='\[\033[1;32m\]\u@\h\[\033[0m\]:\[\033[1;34m\]\w\[\033[0m\]\$ '
-    PS1='\[\033[1;32m\]\u@\h\[\033[0m\]:\[\033[1;34m\]\[\033]8;;file://${PWD}\007\]\w\[\033]8;;\007\]\[\033[0m\]\$ '
-    # `\[` 和 `\]` 包裹着 VT 转义序列（不展位字符），使 bash 能正确计算自动换行
-    # 超链接使用 `\033]8;;<_uri>\007<_text>\033]8;;\007` 格式
-    # 不展位字符应该包含 _uri 在内，因为这也是不显示的
-    # 
-    # 拆解一下（去掉了 `\[` 和 `\]`）：
-    # - `\033[1;32m\u@\h`                   以绿色粗体显示 `<username>@<hostname>`
-    # - `\033[0m:`                          以正常颜色显示一个冒号
-    # - `\033[1;34m`                        后文以蓝色粗体显示
-    # - `\[\033]8;;file://${PWD}\007\]\w\[\033]8;;\007\]`
-    #   显示当前工作目录，并用 `file:` 协议的超链接指向当前工作目录（href/uri 不能用 \w，不然无法解析 `~` 用户主目录）
-    # - `\[\033[0m\]\$ `                    以正常颜色显示提示符（`$` 或 `#`）和空格
-    # 
-    # cheatsheet:
-    # \u 表示用户(username)；
-    # \h 表示主机(hostname)；
-    # \w 表示当前工作目录(directory)；
-    # \$ 如果您不是超级用户 (非root)，则插入一个 "$"；如果您是超级用户（root），则显示一个 "#"。
-    # \[ 这个字符应该出现在不占位转义字符（如颜色转义字符）之前，它使bash能够正确计算自动换行；
-    # \] 这个字符应该出现在不占位转义字符（如颜色转义字符）之后；
-    # \e ASCII转义字符序列开始（也可以键入 \033）；
-    # \a ASCII响铃字符（也可以键入 \007）；
-    # \d "Wed Sep 06"格式的日期；
-    # \H 主机的全称（如 "mybox.mydomain.com"）；
-    # \j 在此shell中通过按 ^Z挂起的进程数；
-    # \l 此shell的终端设备名 （如"ttyp4"）；
-    # \n 换行符；
-    # \r 回车符；
-    # \s shell的名称（如 "bash"）；
-    # \t 24小时制时间（如 "23:01:01"）；
-    # \T 12小时制时间（如 "11:01:01"）；
-    # \@ 带有 am/pm的 12小时制时间；
-    # \v bash的版本（如 2.04）；
-    # \V Bash版本（包括补丁级别） ?/td>;
-    # \W 当前工作目录的“基名 (basename)”（如 "drobbins"）；
-    # \! 当前命令在历史缓冲区中的位置；
-    # \# 命令编号（只要您键入内容，它就会在每次提示时累加）；
-    # \xxx 插 入一个用三位数 xxx（用零代替未使用的数字，如 "/007"）表示的 ASCII 字符；
-    # \\ 反斜 杠。 
-else
-    PS1='\u@\h:\w\$ '
-fi
-unset color_prompt force_color_prompt
+#PS1='\u@\h:\w\$ '
+#PS1='\[\033[1;32m\]\u@\h\[\033[0m\]:\[\033[1;34m\]\w\[\033[0m\]\$ '
+PS1='\[\033[1;32m\]\u@\h\[\033[0m\]:\[\033[1;34m\]\[\033]8;;file://${PWD}\007\]\w\[\033]8;;\007\]\[\033[0m\]\$ '
+PS1_BAK=$PS1
+# `\[` 和 `\]` 包裹着 VT 转义序列（不展位字符），使 bash 能正确计算自动换行
+# 超链接使用 `\033]8;;<_uri>\007<_text>\033]8;;\007` 格式
+# 不展位字符应该包含 _uri 在内，因为这也是不显示的
+# 
+# 拆解一下（去掉了 `\[` 和 `\]`）：
+# - `\033[1;32m\u@\h`                   以绿色粗体显示 `<username>@<hostname>`
+# - `\033[0m:`                          以正常颜色显示一个冒号
+# - `\033[1;34m`                        后文以蓝色粗体显示
+# - `\[\033]8;;file://${PWD}\007\]\w\[\033]8;;\007\]`
+#   显示当前工作目录，并用 `file:` 协议的超链接指向当前工作目录（href/uri 不能用 \w，不然无法解析 `~` 用户主目录）
+# - `\[\033[0m\]\$ `                    以正常颜色显示提示符（`$` 或 `#`）和空格
+# 
+# cheatsheet:
+# \u 表示用户(username)；
+# \h 表示主机(hostname)；
+# \w 表示当前工作目录(directory)；
+# \$ 如果您不是超级用户 (非root)，则插入一个 "$"；如果您是超级用户（root），则显示一个 "#"。
+# \[ 这个字符应该出现在不占位转义字符（如颜色转义字符）之前，它使bash能够正确计算自动换行；
+# \] 这个字符应该出现在不占位转义字符（如颜色转义字符）之后；
+# \e ASCII转义字符序列开始（也可以键入 \033）；
+# \a ASCII响铃字符（也可以键入 \007）；
+# \d "Wed Sep 06"格式的日期；
+# \H 主机的全称（如 "mybox.mydomain.com"）；
+# \j 在此shell中通过按 ^Z挂起的进程数；
+# \l 此shell的终端设备名 （如"ttyp4"）；
+# \n 换行符；
+# \r 回车符；
+# \s shell的名称（如 "bash"）；
+# \t 24小时制时间（如 "23:01:01"）；
+# \T 12小时制时间（如 "11:01:01"）；
+# \@ 带有 am/pm的 12小时制时间；
+# \v bash的版本（如 2.04）；
+# \V Bash版本（包括补丁级别） ?/td>;
+# \W 当前工作目录的“基名 (basename)”（如 "drobbins"）；
+# \! 当前命令在历史缓冲区中的位置；
+# \# 命令编号（只要您键入内容，它就会在每次提示时累加）；
+# \xxx 插 入一个用三位数 xxx（用零代替未使用的数字，如 "/007"）表示的 ASCII 字符；
+# \\ 反斜 杠。 
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -132,9 +105,10 @@ fi
 unset FLYLINE_SRC
 
 # 基于 VTE 的终端集成
-# 作用之一：让终端感知当前目录及命令是否执行完成等。
+# 作用之一：让 VTE 终端感知当前目录及命令是否执行完成等。
 # e.g. 在命令执行完之后，终端检测到自己未在前台，就会弹出消息。
 if [ -f /etc/profile.d/vte.sh ]; then
     . /etc/profile.d/vte.sh
 fi
-
+PS1=$PS1_BAK # vte.sh 会更改 PS1 让 Flyline 渲染提示符时出错，重新设置可避免此类奇怪现象。
+unset PS1_BAK
