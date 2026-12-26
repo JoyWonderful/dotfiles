@@ -34,6 +34,7 @@ noto-fonts-emoji
 
 ### Others
 sudo
+bash-completion
 
 
 ## Desktop Environment
