@@ -1,6 +1,7 @@
 #!/usr/bin/bash
 # 分支与状态
 # 参见 https://git-scm.com/docs/git-status/zh_HANS-CN
+DIV="\e[0m \e[2m\ue0b1\e[0m " # 变量透传不了
 widget_git_status() {
     # 不在 Git 仓库中则静默退出
     local branch
@@ -41,9 +42,10 @@ widget_git_status() {
 
     # 输出：分支名 + 状态符号
     symbols=$(echo $symbols | sed 's/[\t ]\+$//') # 去掉末尾空格
-    echo -e "\Uf062c $branch"
+    echo -e "\Uf062c $branch" # '󰘬'
     [[ -n "$symbols" ]] && echo -e " $symbols"
-    echo " "
+    echo -e "$DIV"
 }
 
 widget_git_status
+true
