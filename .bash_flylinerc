@@ -1,0 +1,42 @@
+#!/usr/bin/bash
+flyline suggestions --auto-suggest false # 禁用键入时显示的建议框，我更喜欢用 Tab 再显示建议
+flyline editor --show-inline-history false # 禁用行内建议（灰色字体）包含历史记录
+flyline --enable-easter-eggs false # 禁用命令动画彩蛋
+
+flyline set-style inline-suggestion="dim italic"
+
+if [ "$TERM" != "linux" ]; then
+    declare -A ICONS=(
+        ["mouse"]=$'\uf245' # '' in nerd fonts
+        ["on"]=$'\uf205' # ''
+        ["off"]=$'\uf204' # ''
+        ["folder"]=$'\uf07b' # ''
+        ["timer"]=$'\Uf13ab' # '󱎫'
+        ["clock"]=$'\Uf0954' # '󰥔'
+    )
+    FLWD_DIR="$XDG_CONFIG_HOME/flyline-widgets"
+
+    flyline create-prompt-widget mouse-mode --name MOUSE_MODE "\e[32m${ICONS["mouse"]}${ICONS["on"]}\e[0m" "\e[31m${ICONS["mouse"]}${ICONS["off"]}\e[0m"
+    flyline create-prompt-widget last-command-duration --name LAST_COMMAND_DURATION
+    flyline create-prompt-widget custom --name GIT_STATUS --command "$FLWD_DIR/git-status.sh" --placeholder 0
+
+    PS1=""
+    PS1+="\e[1;32m\u@\h\e[0m:\e[1;34m\w\e[0m " # username@hostname:folder
+    PS1+="\e[35mGIT_STATUS\e[0m" # GIT_STATUS 输出是自带后缀空格的
+    PS1+="\e[36m${ICONS["timer"]} LAST_COMMAND_DURATION\e[0m "
+    PS1+="MOUSE_MODE"
+    PS1+='\n\$ '
+    PS1_BAK=$PS1
+    ##########
+    PS1_FINAL=""
+    PS1_FINAL+="\e[34m${ICONS["folder"]}\e[0m \e[1;34m\w\e[0m "
+    PS1_FINAL+="\e[35mGIT_STATUS\e[0m"
+    PS1_FINAL+="\e[36m${ICONS["clock"]} \t\e[0m "
+    PS1_FINAL+='\n\$ '
+    ##########
+    PROMPT_RULER="\e[2m─\e[0m"
+    
+    # 只有在使用 "$ICONS" 真实引用才能删除变量，若用 '$ICONS' 依赖
+    # flyline 解析，则不能删除
+    unset FLWD_DIR ICONS
+fi
