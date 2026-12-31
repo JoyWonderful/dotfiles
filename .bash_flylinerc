@@ -60,4 +60,6 @@ if [ "$TERM" != "linux" ]; then
     # flyline 解析，则不能删除
     unset usernamecolor folder
     unset FLWD_DIR ICONS DIV
+else
+    RPS1='\e[36m\t\e[0m'
 fi
