@@ -25,12 +25,15 @@ if [ "$TERM" != "linux" ]; then
         flyline create-prompt-widget custom --name GIT_STATUS --command "$FLWD_DIR/git-status.sh" --placeholder 0
     fi
 
+    VIRTUAL_ENV_DISABLE_PROMPT=true # 禁用 venv 修改 prompt
     usernamecolor="32"
     folder="\w"
     if [ "$UID" = "0" ]; then
         usernamecolor="31"
         folder='$PWD'
+        unset VIRTUAL_ENV_DISABLE_PROMPT
     fi
+    
     PS1=""
     PS1+="\e[1;${usernamecolor}m\u\e[32m@\h\e[0m:\e[1;34m$folder\e[0m$DIV"
     if [ "$UID" != "0" ]; then
