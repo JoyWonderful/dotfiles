@@ -24,6 +24,7 @@ if [ "$TERM" != "linux" ]; then
         # 如果是 root，用 custom widget 没啥用，也有些未知问题
         flyline create-prompt-widget custom --name GIT_STATUS --command "$FLWD_DIR/git-status.sh" --placeholder 0
         flyline create-prompt-widget custom --name NODE_PACKAGE --command "$FLWD_DIR/node-package.sh" --placeholder prev
+        flyline create-prompt-widget custom --name PYTHON_VENV --command "$FLWD_DIR/python-venv.sh" --placeholder prev
     fi
 
     VIRTUAL_ENV_DISABLE_PROMPT=true # 禁用 venv 修改 prompt
@@ -40,6 +41,7 @@ if [ "$TERM" != "linux" ]; then
     if [ "$UID" != "0" ]; then
         PS1+="\e[35mGIT_STATUS\e[0m" # 自定义的 widgets 输出是自带后缀分隔符
         PS1+="\e[35mNODE_PACKAGE\e[0m"
+        PS1+="\e[35mPYTHON_VENV\e[0m"
     fi
     PS1+="\e[36m${ICONS["timer"]} LAST_COMMAND_DURATION\e[0m$DIV"
     PS1+="MOUSE_MODE"
