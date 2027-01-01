@@ -105,6 +105,7 @@ npm
 archlinuxcn-keyring
 nautilus-open-any-terminal
 onedrive-abraunegg
+ttf-maplemono-nf-cn
 ### andontie-aur
 visual-studio-code-bin
 vmware-workstation
